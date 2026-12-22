@@ -50,8 +50,6 @@ app.use((req, res) => {
 });
 
 
-
-
 app.listen(PORT, () =>
   console.log(`Servidor encendido: http://localhost:${PORT}`),
 );
