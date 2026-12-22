@@ -24,7 +24,7 @@ function validarFormulario(data) {
 function mostrarListaErrores(array) {
   let htmlErrores = "";
 
-  array.foreach((error) => {
+  array.forEach((error) => {
     htmlErrores += `
                     <p class= "mensaje error}">${error}</p>
                 `;
@@ -110,7 +110,7 @@ const mostrarFormActualizacion = async (producto) => {
             <input class="input-style" value=${producto.image} type="text" name="image" id="image-prod" required>
 
             <label for="name-prod">Nombre</label>
-            <input class="input-style" value=${producto.name} type="text" name="name" id="name-prod" required>
+            <input class="input-style" value="${producto.name}" type="text" name="name" id="name-prod" required>
         
             <label for="price-prod">Precio</label>
             <input class="input-style" value=${producto.price} type="number" name="price" id="price-prod" required>
@@ -163,15 +163,14 @@ const actualizarProducto = async (event) => {
       body: dataJson,
     });
 
-    console.log("RESPUESTA Q LLEGA DESDE EL BACK PARA EL CLIENTE: ",response);
-
-    if (!response.ok) {
-      return mostrarMensaje("error", resultadoServer.message);
-    }
-
     let dataBackend = await response.json();
 
+    if (!response.ok) {
+      return mostrarMensaje("error", dataBackend.message);
+    }
+
     mostrarMensaje("exito", dataBackend.message);
+    
   } catch (error) {
     console.log("error al mandar al back", error);
   }

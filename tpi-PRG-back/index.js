@@ -31,7 +31,6 @@ app.use(session({
   }
 ))
 
-
 //rutas
 
 app.use("/api/products", productRoutes);
@@ -46,7 +45,9 @@ app.use("/dashboard", viewRoutes);
 
 app.use("/", authRoutes);
 
-
+app.use((req, res) => {
+  res.redirect('/');
+});
 
 
 
