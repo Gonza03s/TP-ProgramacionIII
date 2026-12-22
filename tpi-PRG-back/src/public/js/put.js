@@ -1,6 +1,8 @@
 const formulario = document.getElementById("form-put");
 const productContainer = document.getElementById("contenedor-producto");
-const urlBase = "http://localhost:25565";
+const urlBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:25565' 
+  : 'https://tp-programacioniii.onrender.com'; 
 
 function validarFormulario(data) {
   const errores = [];
