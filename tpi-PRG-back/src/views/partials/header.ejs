@@ -1,34 +1,31 @@
-<header>
+<%- include("modal.ejs") %>
+
+<header class="admin-header">
   <div class="header-content">
+    <% if (typeof isLoginPage === "undefined" || !isLoginPage) { %>
+      <a href="/dashboard/principal" class="logo-container" aria-label="Inicio del panel">
+        <img src="/img/logo.webp" alt="Logo FarmaVida" />
+      </a>
 
-    <div class="logo-container">
-      <img src="/img/logo.webp" alt="" />
-    </div>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle-input" aria-label="Abrir o cerrar menú de navegación" />
+      <label for="menu-toggle" class="menu-toggle-label" aria-hidden="true">☰</label>
 
-    <input type="checkbox" name="" id="menu-toggle">
-
-    <label for="menu-toggle" class="menu-toggle-label">☰</label>
-
-    <div class="nav-container">
-      <nav>
-        <ul class="nav-content" id="nav-content">
-          <li><a href="/dashboard/principal">Inicio</a></li>
-          <li><a href="/dashboard/consultar">Obtener</a></li>
-          <li><a href="/dashboard/crear">Crear</a></li>
-          <li><a href="/dashboard/modificar">Modificar</a></li>
-          <li><a href="/dashboard/eliminar">Eliminar</a></li>
-
-          <li>
-            <form action="/logout" method="POST" id="logout-form">
-              <input type="submit" value="Logout">
-            </form>
-          </li>
-          
-        </ul>
-      </nav>
-    </div>
-
+      <div class="nav-container">
+        <nav class="admin-nav" aria-label="Navegación principal del panel">
+          <ul class="nav-content" id="nav-content">
+            <li><a href="/dashboard/principal">Inicio</a></li>
+            <li><a href="/dashboard/consultar">Obtener</a></li>
+            <li><a href="/dashboard/crear">Crear</a></li>
+            <li><a href="/dashboard/modificar">Modificar</a></li>
+            <li><a href="/dashboard/eliminar">Eliminar</a></li>
+            <li class="nav-logout-item">
+              <form action="/logout" method="POST" id="logout-form">
+                <button type="submit" class="btn-logout">Logout</button>
+              </form>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    <% } %>
   </div>
 </header>
-
-

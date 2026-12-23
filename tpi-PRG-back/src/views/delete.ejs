@@ -1,38 +1,45 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
 
+<body class="body-dashboard">
+  <%- include("partials/header.ejs") %>
 
-<div class="delete-container">
-    
-    <section class="form-section">
-        
-        <div class="form-container">
-            
+  <main class="main-dashboard">
+    <div class="delete-container">
+      <section class="form-section form-section-delete">
+        <div class="form-container form-delete-card">
+          <div class="form-header">
+            <span class="dashboard-count-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Baja de catálogo
+            </span>
             <h2>Eliminar Producto</h2>
-            
-            <form id="form-delete">
-                
-                <label for="ProdId"></label>
-                <input class="input-style" type="number" name="ProdId" id="ProdId">
-                
-                <div class="submit-container">
-                    <input class="btn-enviar" type="submit" value="Enviar"></input>
-                </div>
-                
-            </form>
-            
-            
+          </div>
+
+          <form id="form-delete" class="admin-form">
+            <div class="field-group">
+              <label for="ProdId" class="form-label">ID del producto</label>
+              <input
+                class="input-style input-delete"
+                type="number"
+                name="ProdId"
+                id="ProdId"
+                min="1"
+                placeholder="Ingrese ID del producto"
+                required
+              >
+            </div>
+
+            <div class="submit-container">
+              <input class="btn-enviar" type="submit" value="Buscar">
+            </div>
+          </form>
         </div>
-        
+
         <div id="contenedor-producto" class="contenedor-producto-delete"></div>
+      </section>
+    </div>
+  </main>
 
-    </section>
-
-</div>
-
- 
-
-    <script src="/js/delete.js"></script>
-  </body>
+  <script src="/js/delete.js" defer></script>
+</body>
 </html>
-

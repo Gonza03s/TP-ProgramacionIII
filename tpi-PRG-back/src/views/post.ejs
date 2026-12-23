@@ -1,81 +1,146 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
 
+<body class="body-dashboard">
+  <%- include("partials/header.ejs") %>
 
-<section class="forms-post-section-container">
-    
-    <div id="mensajes">
-        <% if (typeof exito !== "undefined") { %>
-            <p class="mensaje exito centrado"> <%= exito %> </p>
-        <% } %>
-    
-        <% if (typeof error !== "undefined") { %>
-            <p class="mensaje error centrado"> <%= error %> </p>
-        <% } %>
-    </div>
-    
-        <div id="contenedor-producto"></div>
-
-
-        <div class="forms-post-content">
-
-            <section class="form-section">
-
-                <div class="form-container">
-                    
-                    <h2>Crear Producto</h2>
-
-                    <form id="form-post">
-
-                        <label for="categoryProd">Categoria</label>
-                        <select class="input-style" name="category" id="categoryProd" required>
-                            <option value="medications">medicamento</option>
-                            <option value="sports supplements">suplemento deportivo</option>
-                        </select>
-
-                        <label for="image-prod">Imagen</label>
-                        <input class="input-style" type="text" name="image" id="image-prod" required>
-
-                        <label for="name-prod">Nombre</label>
-                        <input class="input-style" type="text" name="name" id="name-prod" required>
-                
-                        <label for="price-prod">Precio</label>
-                        <input class="input-style" type="number" name="price" id="price-prod" required>
-                
-                        <input class="btn-enviar" type="submit" value="Crear Producto">
-                    </form>
-                </div>
-                
-                <section id="contenedor-productos"></section>
-
-
-            </section>
-
-            <section class="createUser-container form-container ">
-
-                <h3> Crear usuario admin </h3>
-
-                <form id="createUserForm" action="/api/users" method="POST">
-
-                    <label for="nameUser">Nombre</label>
-                    <input class="input-style" type="text" name="name" id="nameUser" required>
-
-                    <label for="emailUser">Email</label>
-                    <input class="input-style" type="email" name="email" id="emailUser" required>
-
-                    <label for="passwordUser">Password</label>
-                    <input class="input-style" type="password" name="password" id="passwordUser" required>
-
-                    <input class="btn-enviar" type="submit" value="Crear admin">
-
-                </form>
-            </section>
-
+  <main class="main-dashboard">
+    <section class="forms-post-section-container">
+      <div class="dashboard-header">
+        <div class="dashboard-title-group">
+          <span class="dashboard-count-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Gestión y altas
+          </span>
+          <h1>Crear Registros</h1>
         </div>
+      </div>
 
+      <% if (typeof exito !== "undefined" || typeof error !== "undefined") { %>
+        <div id="mensajes" class="mensajes-server">
+          <% if (typeof exito !== "undefined") { %>
+            <p class="mensaje exito centrado"><%= exito %></p>
+          <% } %>
+
+          <% if (typeof error !== "undefined") { %>
+            <p class="mensaje error centrado"><%= error %></p>
+          <% } %>
+        </div>
+      <% } %>
+
+      <div id="contenedor-producto" class="contenedor-feedback-js"></div>
+
+      <div class="forms-post-content">
+        <section class="form-card">
+          <div class="form-card-header">
+            <span class="form-kicker">Catálogo</span>
+            <h2>Crear Producto</h2>
+          </div>
+
+          <form id="form-post" class="admin-form">
+            <div class="field-group">
+              <label for="categoryProd" class="form-label">Categoría</label>
+              <select class="input-style" name="category" id="categoryProd" required>
+                <option value="medications">Medicamento</option>
+                <option value="sports supplements">Suplemento deportivo</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="image-prod" class="form-label">Imagen (URL)</label>
+              <input
+                class="input-style"
+                type="text"
+                name="image"
+                id="image-prod"
+                placeholder="https://..."
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="name-prod" class="form-label">Nombre</label>
+              <input
+                class="input-style"
+                type="text"
+                name="name"
+                id="name-prod"
+                placeholder="Ej: Ibuprofeno 400mg x20"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="price-prod" class="form-label">Precio</label>
+              <input
+                class="input-style"
+                type="number"
+                name="price"
+                id="price-prod"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              >
+            </div>
+
+            <div class="submit-container">
+              <button class="btn-enviar" type="submit">Crear Producto</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="form-card createUser-container">
+          <div class="form-card-header">
+            <span class="form-kicker">Seguridad</span>
+            <h3>Crear usuario admin</h3>
+          </div>
+
+          <form id="createUserForm" class="admin-form" action="/api/users" method="POST">
+            <div class="field-group">
+              <label for="nameUser" class="form-label">Nombre</label>
+              <input
+                class="input-style"
+                type="text"
+                name="name"
+                id="nameUser"
+                placeholder="Nombre completo"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="emailUser" class="form-label">Email</label>
+              <input
+                class="input-style"
+                type="email"
+                name="email"
+                id="emailUser"
+                placeholder="admin@farmavida.com"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="passwordUser" class="form-label">Password</label>
+              <input
+                class="input-style"
+                type="password"
+                name="password"
+                id="passwordUser"
+                placeholder="••••••••"
+                required
+              >
+            </div>
+
+            <div class="submit-container">
+              <button class="btn-enviar" type="submit">Crear admin</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </section>
+  </main>
 
-
-    <script src="/js/post.js"></script>
-  </body>
+  <script src="/js/post.js" defer></script>
+</body>
 </html>

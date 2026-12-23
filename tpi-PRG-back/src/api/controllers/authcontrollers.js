@@ -3,55 +3,52 @@ import bcrypt from "bcrypt";
 
 export const vistaLogin = (req, res) => {
   res.render("login", {
-    title: "Vista - Login",
-    about: "Iniciar sesion",
+    title: "Login",
+    about: "Iniciar sesión",
+    isLoginPage: true,
   });
 };
 
 export const loginUserAdmin = async (req, res) => {
   try {
-    //tomar datos del form
     const { email, password } = req.body;
 
-    //validar datos vacios y mostrar nuevamente vista en caso de error
     if (!email || !password) {
       return res.render("login", {
         title: "login admin",
         about: "iniciar sesion",
+        isLoginPage: true,
         error: "Todos los campos son obligatorios",
       });
     }
 
-    //comunicacion con la bd
     const [rows] = await usersmodel.selectAdmUser(email);
 
-    //validacion user adm
     if (rows.length === 0) {
       return res.render("login", {
         title: "login admin",
         about: "iniciar sesion",
+        isLoginPage: true,
         error: "no existe usuario admin",
       });
     }
 
-    // [ { id: 1, name: 'test', email: 'test@test.com', password: 'test' } ]
     const user = rows[0];
     const match = await bcrypt.compare(password, user.password);
 
     if (match) {
-      //guardar sesion
       req.session.user = {
         id: user.id,
         name: user.name,
         email: user.email,
       };
 
-      //redirijo
       return res.redirect("/dashboard/principal");
     } else {
       return res.render("login", {
         title: "login admin",
-        about: "iniciar sesion",
+        about: "Iniciar sesión",
+        isLoginPage: true,
         error: "contraseña incorrecta",
       });
     }

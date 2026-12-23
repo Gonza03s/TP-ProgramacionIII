@@ -31,36 +31,59 @@ const obtenerDatosForm = async () => {
 };
 
 const renderizarProducto = (arrProductos) => {
-  let html = ``;
+  if (!arrProductos || arrProductos.length === 0) {
+    productContainer.innerHTML = `
+      <div class="empty-state empty-delete">
+        <p>No se encontró ningún producto con ese ID.</p>
+      </div>
+    `;
+    return;
+  }
+
+  let html = "";
 
   arrProductos.forEach((prod) => {
     html += `
-          <div class="card-producto card-get">
-                          
-              <img class="img-product" src="${prod.image}" alt="">
+      <article class="card-producto card-delete">
+        <div class="card-img-wrap">
+          <img
+            class="img-product"
+            src="${prod.image}"
+            alt="${prod.name}"
+            referrerpolicy="no-referrer"
+          >
+        </div>
 
-              <div class="card-text">
-                  <h4>${prod.name}</h4>
-                  <p>ID: ${prod.id}</p>
-                  <p class="card-price">$${prod.price}</p>
-                  <button class="btn-eliminar btn-enviar">Eliminar</button>     
-              </div>
+        <div class="card-text">
+          <h4 class="card-title">${prod.name}</h4>
+          <div class="card-meta">
+            <span class="card-id">ID #${prod.id}</span>
+            <span class="card-price">$ ${prod.price}</span>
           </div>
-                `;
+          <button type="button" class="btn-eliminar btn-enviar">Eliminar</button>
+        </div>
+      </article>
+    `;
   });
 
   productContainer.innerHTML = html;
-  btnEliminar = document.querySelector(".btn-eliminar");
 
-  btnEliminar.addEventListener("click", (e) => {
-    let confirmacion = confirm("Queres eliminar este producto?");
+  const btnEliminar = document.querySelector(".btn-eliminar");
+  if (!btnEliminar) return;
 
-    if (!confirmacion) {
-      alert("operacion cancelada");
-    } else {
-      eliminarProducto(arrProductos[0].id);
-    }
+  btnEliminar.addEventListener("click", () => {
+
+    confirmarModal("Eliminar Producto","Desea eliminar este producto?",()=> eliminarProducto(arrProductos[0].id))
+
+    // const confirmacion = confirm("¿Querés eliminar este producto?");
+    // if (!confirmacion) {
+    //   alert("Operación cancelada");
+    // } else {
+    //   eliminarProducto(arrProductos[0].id);
+    // }
+
   });
+  
 };
 
 const eliminarProducto = async (id) => {
@@ -82,7 +105,11 @@ const eliminarProducto = async (id) => {
 };
 
 function mostrarMensaje(estado, mensaje) {
-  productContainer.innerHTML = `<p class= "mensaje  ${estado} }">${mensaje}</p>`;
+  if (!productContainer) return;
+
+  const estadoNormalizado = estado === "exito" ? "exito" : "error";
+  productContainer.innerHTML = `<p class="mensaje ${estadoNormalizado} centrado">${mensaje}</p>`;
 }
+
 
 obtenerDatosForm();

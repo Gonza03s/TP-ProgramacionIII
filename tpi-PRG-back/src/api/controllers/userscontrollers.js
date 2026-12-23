@@ -1,39 +1,65 @@
 import bcrypt from "bcrypt";
 import usersmodel from "../models/usersmodel.js";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const createUserAdmin = async (req, res) => {
   try {
-    //obtener datos del body
-    const { name, email, password } = req.body;
+    const name = (req.body.name || "").trim();
+    const email = (req.body.email || "").trim().toLowerCase();
+    const password = req.body.password || "";
 
-    //validar datos
     if (!name || !email || !password) {
-      return res.render("post", {
-        title: "crear",
-        error: "todos los campos son obligatorios para crear un admin",
+      return res.status(400).render("post", {
+        title: "Crear",
+        error: "Todos los campos son obligatorios para crear un admin.",
       });
     }
 
-    //bcypt
+    if (name.length < 2) {
+      return res.status(400).render("post", {
+        title: "Crear",
+        error: "El nombre debe tener al menos 2 caracteres.",
+      });
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).render("post", {
+        title: "Crear",
+        error: "Ingresá un correo electrónico válido.",
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).render("post", {
+        title: "Crear",
+        error: "La contraseña debe tener al menos 6 caracteres.",
+      });
+    }
+
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-    //comunicacion bd
     const [rows] = await usersmodel.createUserAdmin(name, email, hashedPassword);
+    console.log("Creación nuevo user respuesta BD:", rows);
 
-    console.log("creacion nuevo user respuesta bd: ", rows);
-
-
-    //respuesta
-    return res.render("post", {
+    return res.status(201).render("post", {
       title: "Crear",
-      exito: "Usuario creado Exitosamente",
+      exito: "Usuario creado exitosamente.",
     });
   } catch (error) {
-    console.log("Error en el registro de usuarios admin: ", error);
+    console.error("Error en el registro de usuarios admin:", error);
 
-    res.status(500).json({
-      message: "Error interno del servidor al crear usuario admin",
+    if (error?.code === "ER_DUP_ENTRY" || error?.code === "23505") {
+      return res.status(409).render("post", {
+        title: "Crear",
+        error: "Ya existe un usuario registrado con ese email.",
+      });
+    }
+
+    return res.status(500).render("post", {
+      title: "Crear",
+      error: "Error interno del servidor al crear usuario admin.",
     });
   }
 };

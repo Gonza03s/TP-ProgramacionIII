@@ -24,18 +24,20 @@ function validarFormulario(data) {
 }
 
 function mostrarListaErrores(array) {
-  let htmlErrores = "";
+  if (!productContainer || !Array.isArray(array)) return;
 
-  array.forEach((error) => {
-    htmlErrores += `
-                    <p class= "mensaje error}">${error}</p>
-                `;
-  });
+  const htmlErrores = array
+    .map((error) => `<p class="mensaje error centrado">${error}</p>`)
+    .join("");
+
   productContainer.innerHTML = htmlErrores;
 }
 
 function mostrarMensaje(estado, mensaje) {
-  productContainer.innerHTML = `<p class= "mensaje  ${estado} }">${mensaje}</p>`;
+  if (!productContainer) return;
+
+  const estadoNormalizado = estado === "exito" ? "exito" : "error";
+  productContainer.innerHTML = `<p class="mensaje ${estadoNormalizado} centrado">${mensaje}</p>`;
 }
 
 const obtenerProducto = () => {
@@ -66,76 +68,139 @@ const obtenerProducto = () => {
 };
 
 const renderizarProducto = (arrProducto) => {
-  let html = ``;
+  if (!arrProducto || arrProducto.length === 0) {
+    productContainer.innerHTML = `
+      <div class="empty-state empty-put">
+        <p>No se encontró ningún producto con ese ID.</p>
+      </div>
+    `;
+    return;
+  }
+
+  let html = "";
 
   arrProducto.forEach((prod) => {
     html += `
-            <div class="card-producto card-get">
-              <img class="img-product" src="${prod.image}" alt="">
-              <div class="card-text">
-                <h4>${prod.name}</h4>
-                <p>ID: ${prod.id}</p>
-                <p class="card-price">$${prod.price}</p>
-                <button class="btn-modificar btn-enviar">Modificar</button>
-              </div>
-            </div>
-            `;
+      <article class="card-producto card-put">
+        <div class="card-img-wrap">
+          <img
+            class="img-product"
+            src="${prod.image}"
+            alt="${prod.name}"
+            referrerpolicy="no-referrer"
+          >
+        </div>
+
+        <div class="card-text">
+          <h4 class="card-title">${prod.name}</h4>
+          <div class="card-meta">
+            <span class="card-id">ID #${prod.id}</span>
+            <span class="card-price">$ ${prod.price}</span>
+          </div>
+          <button type="button" class="btn-modificar btn-enviar">Modificar</button>
+        </div>
+      </article>
+    `;
   });
 
   productContainer.innerHTML = html;
 
-  let btnModificar = document.querySelector(".btn-modificar");
+  const btnModificar = document.querySelector(".btn-modificar");
+  if (!btnModificar) return;
 
   btnModificar.addEventListener("click", () => {
-    let confirmacion = confirm("Queres actualizar?");
-    if (!confirmacion) {
-      alert("ok");
-    } else {
-      mostrarFormActualizacion(arrProducto[0]);
-    }
+    confirmarModal("Actualizar producto","¿Queres actualizar este producto?",()=>mostrarFormActualizacion(arrProducto[0]))
+    // const confirmacion = confirm("¿Querés actualizar este producto?");
+    // if (confirmacion) {
+    //   mostrarFormActualizacion(arrProducto[0]);
+    // }
   });
 };
 
 const mostrarFormActualizacion = async (producto) => {
-  let html = `
-            <form id="form-put-act">
-            <h3>Actualizar Producto</h3>
-            <input type="hidden" name="id" value="${producto.id}">
+  const esMed = producto.category === "medications";
+  const esSupp = producto.category === "sports supplements";
+  const estaActivo = String(producto.active) === "1" || producto.active === true;
 
-            <label for="categoryProd">Categoria</label>
-            <select class="input-style" name="category" id="categoryProd" required>
-                <option value="medications">medicamento</option>
-                <option value="sports supplements">suplemento deportivo</option>
-            </select>
+  const html = `
+    <form id="form-put-act" class="form-container form-put-act-card">
+      <div class="form-card-header">
+        <span class="form-kicker">ID #${producto.id}</span>
+        <h3>Actualizar Producto</h3>
+      </div>
 
-            <label for="image-prod">Imagen</label>
-            <input class="input-style" value=${producto.image} type="text" name="image" id="image-prod" required>
+      <input type="hidden" name="id" value="${producto.id}">
 
-            <label for="name-prod">Nombre</label>
-            <input class="input-style" value="${producto.name}" type="text" name="name" id="name-prod" required>
-        
-            <label for="price-prod">Precio</label>
-            <input class="input-style" value=${producto.price} type="number" name="price" id="price-prod" required>
+      <div class="field-group">
+        <label for="categoryProd" class="form-label">Categoría</label>
+        <select class="input-style" name="category" id="categoryProd" required>
+          <option value="medications" ${esMed ? "selected" : ""}>Medicamento</option>
+          <option value="sports supplements" ${esSupp ? "selected" : ""}>Suplemento deportivo</option>
+        </select>
+      </div>
 
+      <div class="field-group">
+        <label for="image-prod" class="form-label">Imagen (URL)</label>
+        <input
+          class="input-style"
+          type="text"
+          name="image"
+          id="image-prod"
+          value="${producto.image}"
+          required
+        >
+      </div>
 
-            <label for="activeProd">Activo</label>
-            <select class="input-style" name="active" id="activeProd" required>
-                <option value="1">Activado</option>
-                <option value="0">Desactivado</option>
-            </select>
+      <div class="field-group">
+        <label for="name-prod" class="form-label">Nombre</label>
+        <input
+          class="input-style"
+          type="text"
+          name="name"
+          id="name-prod"
+          value="${producto.name}"
+          required
+        >
+      </div>
 
-            <input class="btn-enviar btn-put" type="submit" value="Modificar Producto">
-        </form>
-        `;
+      <div class="field-group">
+        <label for="price-prod" class="form-label">Precio</label>
+        <input
+          class="input-style"
+          type="number"
+          name="price"
+          id="price-prod"
+          min="0"
+          step="0.01"
+          value="${producto.price}"
+          required
+        >
+      </div>
+
+      <div class="field-group">
+        <label for="activeProd" class="form-label">Estado</label>
+        <select class="input-style" name="active" id="activeProd" required>
+          <option value="1" ${estaActivo ? "selected" : ""}>Activado</option>
+          <option value="0" ${!estaActivo ? "selected" : ""}>Desactivado</option>
+        </select>
+      </div>
+
+      <div class="submit-container">
+        <button class="btn-enviar btn-put" type="submit">Modificar Producto</button>
+      </div>
+    </form>
+  `;
 
   productContainer.innerHTML = html;
 
-  let formPut = document.getElementById("form-put-act");
+  const formPut = document.getElementById("form-put-act");
+  if (!formPut) return;
 
   formPut.addEventListener("submit", async (event) => {
     actualizarProducto(event);
   });
 };
+
 
 const actualizarProducto = async (event) => {
   event.preventDefault();

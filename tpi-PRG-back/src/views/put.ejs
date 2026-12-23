@@ -1,34 +1,45 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
-    
-<div class="put-container">
-    
-    <section class="form-container form-section-put">
 
-        <div  id="form-put-container">
-            
+<body class="body-dashboard">
+  <%- include("partials/header.ejs") %>
+
+  <main class="main-dashboard">
+    <div class="put-container">
+      <section class="form-section form-section-put">
+        <div id="form-put-container" class="form-container">
+          <div class="form-header">
+            <span class="dashboard-count-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Edición de catálogo
+            </span>
             <h2>Modificar Producto</h2>
+          </div>
 
-            <form id="form-put">
+          <form id="form-put" class="admin-form">
+            <div class="field-group">
+              <label for="ProdId" class="form-label">ID del producto</label>
+              <input
+                class="input-style input-put"
+                type="number"
+                name="ProdId"
+                id="ProdId"
+                min="1"
+                placeholder="Ingrese ID del producto"
+                required
+              >
+            </div>
 
-                <label for="ProdId"></label>
-                <input class="input-style" type="number" name="ProdId" id="ProdId" placeholder="Ingrese ID del producto">
-
-                <div class="submit-container">
-                    <input class="btn-enviar" type="submit" value="Enviar"></input>
-                </div>
-                
-            </form>
-            
+            <div class="submit-container">
+              <input class="btn-enviar" type="submit" value="Buscar">
+            </div>
+          </form>
         </div>
-    </section>
 
-    <div id="contenedor-producto" class="contenedor-producto-put"></div>
+        <div id="contenedor-producto" class="contenedor-producto-put"></div>
+      </section>
+    </div>
+  </main>
 
-</div>
-
-
-
-    <script src="/js/put.js"></script>
-  </body>
+  <script src="/js/put.js" defer></script>
+</body>
 </html>

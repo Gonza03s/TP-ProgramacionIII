@@ -1,32 +1,51 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
 
-    <main>
-      <section id="product-container">
+<body class="body-dashboard">
+  <%- include("partials/header.ejs") %>
 
-        <h1>Lista Productos</h1>
+  <main class="main-dashboard">
+    <section id="product-container">
 
-          <div class="product-list-container">
-            <% listaProductos.forEach(prod => { %>
-                <div class="card-producto">
+      
+<div class="dashboard-header">
+        <div class="dashboard-title-group">
+          <span class="dashboard-count-badge">
+            <strong><%= listaProductos.length %></strong>
+            <%= listaProductos.length === 1 ? "producto total" : "productos totales" %>
+          </span>
+          <h1>Lista de Productos</h1>
+        </div>
+      </div>
 
-                  <img class="img-product" src= "<%=prod.image%>" alt= "<%=prod.name%>" referrerpolicy="no-referrer" >
+      <% if (listaProductos.length === 0) { %>
+        <div class="empty-state">
+          <p>No hay productos cargados por el momento.</p>
+        </div>
+      <% } else { %>
+        <div class="product-list-container">
+          <% listaProductos.forEach(prod => { %>
+            <article class="card-producto">
+              <div class="card-img-wrap">
+                <img
+                  class="img-product"
+                  src="<%= prod.image %>"
+                  alt="<%= prod.name %>"
+                  referrerpolicy="no-referrer"
+                >
+              </div>
 
-                  <div class="card-text">
-                    <h4> <%= prod.name%>  </h4>
-                    <p>ID: <%=prod.id%></p>
-                    <p class="card-price">$ <%=prod.price%> </p>
-                  </div>
-
+              <div class="card-text">
+                <h4 class="card-title"><%= prod.name %></h4>
+                <div class="card-meta">
+                  <span class="card-id">ID #<%= prod.id %></span>
+                  <span class="card-price">$ <%= prod.price %></span>
                 </div>
-
-              <% }) %>
-          </div>
-
-        </section>
-    </main>
-    
-  </body>
-
-
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
 </html>

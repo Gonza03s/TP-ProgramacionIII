@@ -1,33 +1,67 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
 
 <body class="body-login">
-    <main class="main-login">
+  <%- include("partials/header.ejs") %>
 
-        <section>
-            <% if (typeof error !== "undefined") { %>
-                <p class="mensaje error centrado"> <%= error %> </p>
-            <% } %>
-        </section>
+  <main class="main-login">
+    <section class="login-section-container">
+      <div class="login-split-card">
+        <!-- Columna izquierda: Identidad / Contexto -->
+        <div class="login-brand-panel">
+          <div class="brand-logo-wrap">
+            <img src="/img/logo.webp" alt="Logo FarmaVida" />
+          </div>
+          <span class="login-badge">Panel Admin</span>
+          <h1>FarmaVida</h1>
+          <p class="brand-description">
+            Gestión de productos, stock y administración del sistema de autoservicio.
+          </p>
+        </div>
 
-        <section class="login-section-container">
+        <!-- Columna derecha: Formulario -->
+        <div class="login-form-panel">
+          <div class="login-header">
+            <h2><%= about %></h2>
+            <p class="login-subtitle">Ingresá tus credenciales para continuar</p>
+          </div>
 
-            <div class="login-content">
-                <h2> <%= about %> </h2>
-                    <form id="login-form" action="/login" method="POST" >
-                        
-                        <label for="emailUser"></label>
-                        <input class="input-style" type="email" name="email" id="emailUser" required placeholder="Email">
-
-                        <label for="passwordUser"></label>
-                        <input class="input-style" type="password" name="password" id="passwordUser" required placeholder="Contraseña">
-
-                        <input class="btn-enviar" type="submit" value="Login">
-
-                    </form>
+          <% if (typeof error !== "undefined") { %>
+            <div class="mensaje-error" role="alert">
+              <%= error %>
             </div>
-        </section>
-    
-    </main>
-</body>
+          <% } %>
 
+          <form id="login-form" action="/login" method="POST">
+            <div class="input-group">
+              <label for="emailUser">Correo electrónico</label>
+              <input
+                class="input-style"
+                type="email"
+                name="email"
+                id="emailUser"
+                required
+                autocomplete="email"
+                placeholder="admin@farmavida.com"
+              >
+            </div>
+
+            <div class="input-group">
+              <label for="passwordUser">Contraseña</label>
+              <input
+                class="input-style"
+                type="password"
+                name="password"
+                id="passwordUser"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+              >
+            </div>
+
+            <button class="btn-enviar" type="submit">Ingresar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>

@@ -1,31 +1,43 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
 
-<div class="get-form-section">
-    
+<body class="body-dashboard">
+  <%- include("partials/header.ejs") %>
 
-    <section class="form-section">
-
+  <main class="main-dashboard">
+    <div class="get-form-section">
+      <section class="form-section">
         <div class="form-container">
+          <div class="form-header">
+            <span class="dashboard-count-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Búsqueda por ID
+            </span>
             <h2>Consultar Producto</h2>
-            <form id="form-get">
+          </div>
 
-                <label for="ProdId"></label>
-                <input class="input-style input-get" type="number" name="ProdId" id="ProdId" placeholder="Ingrese ID del producto">
+          <form id="form-get" class="form-get">
+            <label for="ProdId" class="form-label">ID del producto</label>
+            <input
+              class="input-style input-get"
+              type="number"
+              name="ProdId"
+              id="ProdId"
+              min="1"
+              placeholder="Ej: 1, 5, 12..."
+              required
+            >
 
-                <div class="submit-container">
-                    <input class="btn-enviar" type="submit" value="Enviar">
-                </div>
-            </form>
-
+            <div class="submit-container">
+              <input class="btn-enviar" type="submit" value="Consultar">
+            </div>
+          </form>
         </div>
 
         <div id="contenedor-producto" class="contenedor-producto-get"></div>
+      </section>
+    </div>
+  </main>
 
-    </section>
-</div>
-
-
-    <script src="/js/get.js"></script>
-  </body>
+  <script src="/js/get.js" defer></script>
+</body>
 </html>

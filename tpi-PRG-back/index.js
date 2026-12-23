@@ -45,9 +45,6 @@ app.use("/dashboard", viewRoutes);
 
 app.use("/", authRoutes);
 
-app.use((req, res) => {
-  res.redirect('/');
-});
 
 
 app.listen(PORT, () =>
