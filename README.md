@@ -2,7 +2,7 @@
 
 API REST y panel de administración para una aplicación web de autoservicio de farmacia. Gestiona el catálogo de productos, el registro de ventas y el acceso de administradores, y alimenta al [frontend de la tienda](https://github.com/Gonza03s/TP-ProgramacionIII-FrontEnd) mediante una arquitectura cliente-servidor.
 
-🔗 **Demo:** [LINK-DE-RENDER](LINK-DE-RENDER)
+🔗 **Demo:** [LINK-DE-RENDER](https://tp-programacioniii.onrender.com)
 > El servidor está en el plan gratuito de Render: si estuvo inactivo, la primera carga puede tardar entre 30 y 60 segundos.
 
 <p align="center">
