@@ -53,6 +53,50 @@ API REST y panel de administración para una aplicación web de autoservicio de 
 
 El backend sigue una arquitectura en capas con separación de responsabilidades: cada petición pasa por las rutas, los middlewares de validación o autenticación, el controlador y el modelo, que es el único que habla con la base de datos.
 
+## Base de datos
+
+La base de datos es MySQL (alojada en TiDB Cloud) y tiene cuatro tablas:
+
+- **products:** catálogo de la tienda. El campo `active` permite mostrar u ocultar un producto sin borrarlo.
+- **sales:** cabecera de cada venta, con la fecha, el monto total y el nombre del cliente que compró.
+- **products_sales:** tabla intermedia que resuelve la relación muchos a muchos entre productos y ventas: una venta incluye varios productos y un producto puede estar en muchas ventas.
+- **users:** administradores del panel. La contraseña se guarda hasheada con `bcrypt`. Esta tabla no se relaciona con `sales`, porque quien compra solo ingresa su nombre en el frontend y se guarda en `sales.user_name`.
+
+```mermaid
+erDiagram
+    products ||--o{ products_sales : "aparece en"
+    sales ||--|{ products_sales : "incluye"
+
+    products {
+        int id PK
+        varchar name
+        varchar image
+        varchar category
+        decimal price
+        boolean active
+    }
+
+    sales {
+        int id PK
+        datetime date
+        decimal total_price
+        varchar user_name
+    }
+
+    products_sales {
+        int product_id FK
+        int sale_id FK
+    }
+
+    users {
+        int id PK
+        varchar name
+        varchar email
+        varchar password
+    }
+```
+
+
 ```text
 Cliente (Frontend / Navegador)
         │  JSON (API)  /  HTML (vistas EJS)
@@ -62,3 +106,4 @@ Cliente (Frontend / Navegador)
    Middlewares ── cors · express.json · urlencoded · session · validaciones
         │
       Routes ───► Controllers ───► Models ───► MySQL (TiDB Cloud)
+```
