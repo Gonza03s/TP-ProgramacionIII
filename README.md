@@ -58,9 +58,10 @@ El backend sigue una arquitectura en capas con separación de responsabilidades:
 La base de datos es MySQL (alojada en TiDB Cloud) y tiene cuatro tablas:
 
 - **products:** catálogo de la tienda. El campo `active` permite mostrar u ocultar un producto sin borrarlo.
-- **sales:** cabecera de cada venta, con la fecha, el monto total y el nombre del cliente que compró.
+- **sales:** cabecera de cada venta, con la fecha, el monto total y el nombre del cliente (`user_name`), que se ingresa en el frontend al comenzar la compra y se guarda como texto.
 - **products_sales:** tabla intermedia que resuelve la relación muchos a muchos entre productos y ventas: una venta incluye varios productos y un producto puede estar en muchas ventas.
-- **users:** administradores del panel. La contraseña se guarda hasheada con `bcrypt`. Esta tabla no se relaciona con `sales`, porque quien compra solo ingresa su nombre en el frontend y se guarda en `sales.user_name`.
+- **users:** administradores del panel. La contraseña se guarda hasheada con `bcrypt`. Es una tabla independiente, sin relación con las demás: solo se usa para autenticar a quienes gestionan el catálogo, y no tiene nada que ver con `sales.user_name`.
+
 
 ```mermaid
 erDiagram
