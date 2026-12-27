@@ -22,12 +22,32 @@ API REST y panel de administración para una aplicación web de autoservicio de 
 
 ## Tecnologías utilizadas
 
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-11131A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Node.js-11131A?style=for-the-badge&logo=node.js&logoColor=6DA55F" alt="Node.js">
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Express-11131A?style=for-the-badge&logo=express&logoColor=ffffff" alt="Express">
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/MySQL-11131A?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL">
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/EJS-11131A?style=for-the-badge&logo=ejs&logoColor=A91E50" alt="EJS">
+</p>
+
 - **Node.js & Express:** servidor, enrutamiento y middlewares (`express.json`, `express.urlencoded`, `express.static`).
 - **MySQL (`mysql2/promise`):** consultas parametrizadas con un pool de conexiones.
 - **EJS:** motor de plantillas para las vistas del panel, con partials reutilizables.
 - **Seguridad y sesiones:** `express-session`, `bcrypt` y `cors`.
 - **Librerías:** `ExcelJS` (exportación a Excel) y `dotenv` (variables de entorno).
-- **Despliegue:** [Render](https://render.com) (servidor) y [TiDB Cloud](https://www.pingcap.com/tidb-cloud/) (base de datos MySQL en la nube).
+
+## Despliegue
+
+<p align="center">
+<p align="center"><a href="https://render.com" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Render-11131A?style=for-the-badge&logo=render&logoColor=46E3B7" alt="Render"></a>&nbsp;&nbsp;<a href="https://www.pingcap.com/tidb-cloud/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/TiDB%20Cloud-11131A?style=for-the-badge&logo=tidb&logoColor=E11D48" alt="TiDB Cloud"></a></p>  
+</p>
+
+- **Servidor:** [Render](https://render.com)
+- **Base de datos MySQL en la nube:** [TiDB Cloud](https://www.pingcap.com/tidb-cloud/)
 
 ## Arquitectura
 
@@ -42,13 +62,3 @@ Cliente (Frontend / Navegador)
    Middlewares ── cors · express.json · urlencoded · session · validaciones
         │
       Routes ───► Controllers ───► Models ───► MySQL (TiDB Cloud)
-```
-
-- **Routes:** definen los endpoints y qué middlewares se aplican antes del controlador. Un archivo barril exporta todos los enrutadores.
-- **Middleware:** validación de ids y de datos de productos, y protección de vistas por sesión.
-- **Controllers:** reciben la petición, coordinan la lógica y envían la respuesta (JSON o vista renderizada).
-- **Models:** encapsulan las consultas SQL y devuelven la promesa al controlador.
-- **Dos formas de consumo:** el frontend usa la API (`/api/...`, JSON) y el panel admin usa renderizado del lado del servidor (`/dashboard/...`, HTML con EJS).
-
-## Estructura del proyecto
-<img width="700" alt="Diagrama de arquitectura del backend" src="https://github.com/user-attachments/assets/e22c9d93-9ed1-4f69-98e5-d4754a9f8f4c" />
