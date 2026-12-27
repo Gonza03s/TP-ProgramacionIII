@@ -53,6 +53,17 @@ API REST y panel de administración para una aplicación web de autoservicio de 
 
 El backend sigue una arquitectura en capas con separación de responsabilidades: cada petición pasa por las rutas, los middlewares de validación o autenticación, el controlador y el modelo, que es el único que habla con la base de datos.
 
+```text
+Cliente (Frontend / Navegador)
+        │  JSON (API)  /  HTML (vistas EJS)
+        ▼
+   Express (index.js)
+        │
+   Middlewares ── cors · express.json · urlencoded · session · validaciones
+        │
+      Routes ───► Controllers ───► Models ───► MySQL (TiDB Cloud)
+```
+
 ## Base de datos
 
 La base de datos es MySQL (alojada en TiDB Cloud) y tiene cuatro tablas:
@@ -95,16 +106,4 @@ erDiagram
         varchar email
         varchar password
     }
-```
-
-
-```text
-Cliente (Frontend / Navegador)
-        │  JSON (API)  /  HTML (vistas EJS)
-        ▼
-   Express (index.js)
-        │
-   Middlewares ── cors · express.json · urlencoded · session · validaciones
-        │
-      Routes ───► Controllers ───► Models ───► MySQL (TiDB Cloud)
 ```
