@@ -95,7 +95,7 @@ const renderizarProducto = (arrProducto) => {
           <h4 class="card-title">${prod.name}</h4>
           <div class="card-meta">
             <span class="card-id">ID #${prod.id}</span>
-            <span class="card-price">$ ${prod.price}</span>
+            <span class="card-price">${formatearPrecio(prod.price)}</span>
           </div>
           <button type="button" class="btn-modificar btn-enviar">Modificar</button>
         </div>

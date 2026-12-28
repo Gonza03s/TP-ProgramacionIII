@@ -35,6 +35,11 @@ const confirmarModal = (titulo, mensaje, callback) => {
   btnModalCancelar.onclick = () => modal.hidden = true;
 };
 
+const formatearPrecio = (valor) =>
+  new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" }).format(
+    Number(valor),
+  );
+
 const capturarFormLogout=()=>{
   if (!formLogout) return;
   

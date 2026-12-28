@@ -5,6 +5,7 @@ const urlBase = window.location.hostname === 'localhost' || window.location.host
   : 'https://tp-programacioniii.onrender.com'; 
 
 const obtenerDatosForm = async () => {
+  
   formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -31,6 +32,7 @@ const obtenerDatosForm = async () => {
 };
 
 const renderizarProducto = (arrProductos) => {
+  
   if (!arrProductos || arrProductos.length === 0) {
     productContainer.innerHTML = `
       <div class="empty-state empty-delete">
@@ -58,7 +60,7 @@ const renderizarProducto = (arrProductos) => {
           <h4 class="card-title">${prod.name}</h4>
           <div class="card-meta">
             <span class="card-id">ID #${prod.id}</span>
-            <span class="card-price">$ ${prod.price}</span>
+            <span class="card-price">${formatearPrecio(prod.price)}</span>
           </div>
           <button type="button" class="btn-eliminar btn-enviar">Eliminar</button>
         </div>

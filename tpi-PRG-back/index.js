@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import environments from "./src/api/config/environments.js";
 import { productRoutes, viewRoutes,authRoutes, usersRoutes, salesRouter, exportRouter } from "./src/api/routes/index.js";
-import { __dirname, join } from "./src/api/utils/index.js";
+import { __dirname, join,formatearPrecio } from "./src/api/utils/index.js";
 import session from "express-session";
 import { validateRoutes } from "./src/api/middleware/middlewares.js";
 
@@ -31,6 +31,9 @@ app.use(session({
     saveUninitialized:true
   }
 ))
+
+//formatear precio (aplica a todas vistas ejs)
+app.locals.formatearPrecio = formatearPrecio;
 
 //rutas
 
