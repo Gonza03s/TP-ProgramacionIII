@@ -4,6 +4,7 @@ import environments from "./src/api/config/environments.js";
 import { productRoutes, viewRoutes,authRoutes, usersRoutes, salesRouter, exportRouter } from "./src/api/routes/index.js";
 import { __dirname, join } from "./src/api/utils/index.js";
 import session from "express-session";
+import { validateRoutes } from "./src/api/middleware/middlewares.js";
 
 
 //config
@@ -45,7 +46,7 @@ app.use("/dashboard", viewRoutes);
 
 app.use("/", authRoutes);
 
-
+app.use(validateRoutes)
 
 app.listen(PORT, () =>
   console.log(`Servidor encendido: http://localhost:${PORT}`),

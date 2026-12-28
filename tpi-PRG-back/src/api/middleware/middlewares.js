@@ -51,8 +51,23 @@ const requiredLogin=(req,res,next)=>{
     next();
 }
 
+//Catch-all route
+const validateRoutes = (req, res) => {
+
+    if (req.originalUrl.startsWith("/api")) {
+        return res.status(404).json({ message: "Endpoint no encontrado" });
+    }
+
+    if (req.session.user) {
+        return res.redirect("/dashboard/principal");
+    }
+
+    return res.redirect("/login");
+};
+
 export{
     validateId,
     validateProducts,
-    requiredLogin
+    requiredLogin,
+    validateRoutes
 }
