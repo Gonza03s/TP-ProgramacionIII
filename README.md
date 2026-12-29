@@ -107,3 +107,28 @@ erDiagram
         varchar password
     }
 ```
+
+## 📁 Estructura del Proyecto
+
+```text
+tpi-PRG-back/
+├── src/
+│   ├── api/
+│   │   ├── config/       # Configuraciones generales y variables de entorno
+│   │   ├── controllers/  # Lógica de negocio y manejo de peticiones (invocan a los modelos)
+│   │   ├── database/     # Conexión e inicialización de la base de datos
+│   │   ├── middleware/   # Funciones intermedias (validaciones, etc.)
+│   │   ├── models/       # Consultas SQL y comunicación directa con la base de datos
+│   │   ├── routes/       # Definición de rutas y endpoints
+│   │   └── utils/        # Funciones auxiliares y herramientas reutilizables
+│   ├── public/           # Archivos estáticos accesibles desde el cliente
+│   │   ├── css/          # Hojas de estilo
+│   │   ├── fonts/        # Tipografías personalizadas
+│   │   ├── img/          # Imágenes e íconos
+│   │   └── js/           # Scripts del lado del cliente (Frontend)
+│   └── views/            # Plantillas de vistas (EJS)
+│       └── partials/     # Componentes reutilizables de las vistas (header, footer, etc.)
+└── index.js              # Punto de entrada principal del servidor
+```
+
+
